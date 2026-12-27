@@ -1,6 +1,6 @@
 # Page Watcher Plan
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 A Spring Boot web app where a signed-in user pastes a URL and describes in plain English what to track. An AI sets it up once, and cheap scheduled checks notify them when the condition is met.
 
@@ -64,8 +64,10 @@ The winning method is saved on the watch as plain or browser, so later checks ne
 6. Queue and workers.
 7. First notification channel.
 8. AI extraction step.
-9. Measure: latency percentiles, scheduling drift, cost per check.
-10. Deploy.
+9. Headless browser fallback with Playwright, for pages that need JavaScript to show their content.
+10. Next.js frontend: sign-in, creating a watch, and confirming the value found.
+11. Measure: latency percentiles, scheduling drift, cost per check.
+12. Deploy.
 
 ## Open questions
 - Supabase's free plan pauses a project after a week of low database activity. The scheduler should keep it active, but confirm after the first week of running. The Pro plan never pauses.
