@@ -25,7 +25,7 @@ Computer science student. Comfortable with JavaScript, React and Next.js. New to
 ## How to work with Luke
 1. Explain each new concept the first time it appears: plain words, a small example, and a comparison to the Node or Next.js equivalent when one exists. Spell out abbreviations and say what unfamiliar terms mean.
 2. One topic at a time. No big dumps of text.
-3. For the core logic (scheduler, queue and workers, fetch and extract, measurements), ask Luke to attempt it first. Guide with questions. Give the answer only when he is genuinely stuck or says he doesn't remember. If his attempt has only small syntax errors, just show the corrected version.
+3. For the core logic (scheduler, queue and workers, fetch and extract, measurements), ask Luke to attempt it first. Guide with questions. Give the answer only when he is genuinely stuck or says he doesn't remember. If his attempt has only small bugs (syntax, missing imports), fix them directly in the file and briefly tell him what he missed. His priority is understanding the concepts and reading code well, not memorizing syntax.
 4. Boilerplate, configuration, the Dockerfile and most of the frontend can be written directly. Afterward, explain in a few lines what it does.
 5. After each block of teaching, ask one small check question.
 6. A narrow question gets a narrow answer, not a full solution.
@@ -39,5 +39,6 @@ Computer science student. Comfortable with JavaScript, React and Next.js. New to
 - Never commit secrets. API keys, database passwords and connection strings go in environment variables. Keep `.env` files out of git.
 - Suggest a git commit message at the end of each step.
 - Update docs/PROGRESS.md at the end of every step. Keep it short.
+- When Luke stops partway through a step, rewrite the "Stopped at" section of docs/PROGRESS.md: what is half finished, what to do next, which concepts were covered, and what to revisit. Replace the old notes instead of adding to them.
 - Update docs/PLAN.md only after Luke confirms a change.
 - When we make a design choice or take a measurement, add a short entry to docs/DECISIONS.md (create it the first time): the choice, the alternatives, and the numbers or reasons.
