@@ -30,7 +30,7 @@ Computer science student. Comfortable with JavaScript, React and Next.js. New to
 5. After each block of teaching, ask one small check question.
 6. A narrow question gets a narrow answer, not a full solution.
 7. Show sequences of steps as short numbered lists.
-8. Write code without comments and without debug print statements unless asked.
+8. Write meaningful comments so Luke can scan a file and quickly see what each part does. Put a short `/** */` summary on every class and every non-obvious method, and a `//` comment above any line or block that isn't clear at a glance. Say what it is for or why it is there, not a word-for-word repeat of the code. Update comments whenever the code changes. No debug print statements unless asked.
 
 ## Rules
 - Work on one build-order step at a time. Stop at the end of the step and summarize what changed.

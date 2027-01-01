@@ -7,10 +7,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+/**
+ * Checks the four condition types, including values right on the limit.
+ */
 class ConditionCheckerTests {
 
 	private final ConditionChecker checker = new ConditionChecker(new NumberParser());
 
+	// Each row is one test: type | target | value on the page | should it alert?
 	@ParameterizedTest
 	@CsvSource(delimiter = '|', value = {
 			"BELOW    | 60       | £51.77            | true",
@@ -25,6 +29,7 @@ class ConditionCheckerTests {
 		assertEquals(expected, checker.isMet(new Condition(type, target), value, null));
 	}
 
+	// Each row is one test: value now | previous value | should it alert? A blank previous value means first check.
 	@ParameterizedTest
 	@CsvSource(delimiter = '|', value = {
 			"£50 | £51 | true",
@@ -35,6 +40,7 @@ class ConditionCheckerTests {
 		assertEquals(expected, checker.isMet(new Condition(ConditionType.CHANGED, null), value, previousValue));
 	}
 
+	// A price that turns into words must cause an error, not a quiet "not met".
 	@Test
 	void failsWhenNumberConditionGetsText() {
 		assertThrows(IllegalArgumentException.class,

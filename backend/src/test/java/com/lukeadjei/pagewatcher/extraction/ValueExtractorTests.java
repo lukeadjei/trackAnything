@@ -6,8 +6,12 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests extraction on a small made-up page, so no internet is needed.
+ */
 class ValueExtractorTests {
 
+	// Two prices on purpose, to prove that only the first match is returned.
 	private static final String HTML = """
 			<html><body>
 				<h1>A Light in the Attic</h1>
